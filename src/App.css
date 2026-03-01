@@ -1,0 +1,391 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ---- Boot Screen ---- */
+.boot-screen {
+  background: #000;
+  color: #aaffaa;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 60px;
+  gap: 4px;
+}
+
+.boot-screen .boot-logo {
+  font-size: 28px;
+  color: #fff;
+  margin-bottom: 16px;
+  font-weight: bold;
+}
+
+.boot-screen .boot-line { white-space: pre; }
+.boot-screen .boot-line.ok { color: #aaffaa; }
+.boot-screen .boot-line.fail { color: #ff4444; }
+.boot-screen .boot-line.warn { color: #ffcc00; }
+
+.boot-screen .boot-bar-wrap {
+  margin-top: 20px;
+  width: 300px;
+}
+.boot-screen .boot-bar-label {
+  color: #ccc;
+  margin-bottom: 4px;
+}
+.boot-screen progress { width: 100%; }
+
+/* ---- Desktop ---- */
+.desktop {
+  background: #008080;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.desktop-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.desktop-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* ---- Desktop Icon ---- */
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 72px;
+  cursor: pointer;
+  padding: 4px;
+  border: 1px solid transparent;
+  user-select: none;
+}
+
+.desktop-icon:hover,
+.desktop-icon.selected {
+  background: rgba(0, 0, 128, 0.4);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.desktop-icon .icon-emoji {
+  font-size: 32px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.desktop-icon .icon-label {
+  font-size: 11px;
+  color: #fff;
+  text-align: center;
+  text-shadow: 1px 1px 1px #000, -1px -1px 1px #000;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+/* ---- Window overrides for yellow title bar ---- */
+.window-wrapper {
+  position: absolute;
+  min-width: 200px;
+  box-shadow: 4px 4px 10px rgba(0,0,0,0.5);
+}
+
+.window-wrapper .title-bar {
+  background: linear-gradient(to right, #c8a000, #8b6914) !important;
+  cursor: grab;
+}
+
+.window-wrapper .title-bar:active { cursor: grabbing; }
+
+.window-wrapper .title-bar-text {
+  color: #fff !important;
+  font-weight: bold;
+}
+
+/* ---- Taskbar ---- */
+.taskbar {
+  height: 36px;
+  background: silver;
+  border-top: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  padding: 2px 4px;
+  gap: 4px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 9000;
+}
+
+.taskbar-start-btn {
+  font-weight: bold;
+  min-width: 60px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.taskbar-windows {
+  display: flex;
+  flex: 1;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.taskbar-window-btn {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.taskbar-tray {
+  display: flex;
+  align-items: center;
+  border: inset 2px;
+  padding: 2px 6px;
+  font-size: 11px;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* ---- Start Menu ---- */
+.start-menu {
+  position: absolute;
+  bottom: 38px;
+  left: 2px;
+  width: 220px;
+  background: silver;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  z-index: 9999;
+  box-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+  display: flex;
+}
+
+.start-menu-sidebar {
+  background: linear-gradient(to top, #000080, #1084d0);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 8px 6px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 3px;
+  min-width: 28px;
+}
+
+.start-menu-items {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+  flex: 1;
+}
+
+.start-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+  position: relative;
+}
+
+.start-menu-item:hover {
+  background: #000080;
+  color: #fff;
+}
+
+.start-menu-divider {
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #fff;
+  margin: 4px 6px;
+}
+
+.start-menu-user {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 4px;
+  font-size: 11px;
+  color: #333;
+  border-bottom: 1px solid #808080;
+}
+
+/* ---- App: Heavy Equipment ---- */
+.equipment-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.equipment-table th {
+  text-align: left;
+  border-bottom: 2px solid #808080;
+  padding: 4px 8px;
+  background: silver;
+}
+.equipment-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #ccc;
+  cursor: pointer;
+}
+.equipment-table tr:hover td {
+  background: #000080;
+  color: #fff;
+}
+
+/* ---- App: OSHA Notepad ---- */
+.notepad-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.notepad-menu {
+  display: flex;
+  border-bottom: 1px solid #808080;
+  margin-bottom: 2px;
+}
+.notepad-menu button {
+  font-size: 12px;
+  padding: 2px 8px;
+}
+.notepad-content {
+  flex: 1;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  padding: 6px;
+  background: #fff;
+  border: inset 2px;
+  line-height: 1.7;
+}
+
+/* ---- App: Construction Explorer ---- */
+.explorer-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-bottom: 1px solid #808080;
+  flex-wrap: wrap;
+}
+.explorer-toolbar button { font-size: 11px; padding: 2px 6px; }
+.explorer-address {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-bottom: 1px solid #808080;
+  font-size: 12px;
+}
+.explorer-address input { flex: 1; font-size: 12px; }
+.explorer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  background: #fff;
+  min-height: 200px;
+}
+.explorer-construction-text {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ff8c00;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0.3; } }
+.explorer-subtitle {
+  font-size: 13px;
+  color: #555;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* ---- App: Scrap Metal Bin ---- */
+.bin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.bin-table th {
+  text-align: left;
+  background: silver;
+  border-bottom: 2px solid #808080;
+  padding: 4px 8px;
+}
+.bin-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #ddd;
+  cursor: pointer;
+}
+.bin-table tr:hover td {
+  background: #000080;
+  color: #fff;
+}
+
+/* ---- App: About ---- */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  text-align: center;
+}
+.about-logo { font-size: 48px; }
+.about-title { font-size: 18px; font-weight: bold; }
+.about-info {
+  font-size: 12px;
+  text-align: left;
+  width: 100%;
+  border: inset 2px;
+  padding: 8px;
+  background: #fff;
+  line-height: 1.9;
+  font-family: 'Courier New', monospace;
+}
+
+/* ---- Safety meeting / error overlays ---- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-error {
+  position: fixed;
+  z-index: 99999;
+}
